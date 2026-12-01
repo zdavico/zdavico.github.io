@@ -30,6 +30,9 @@
     --header: var(--champlain-blue);
     --focus: var(--sky);
     --focus-inner: var(--champlain-blue);
+    --btn: var(--champlain-blue);
+    --btn-hover: var(--blue);
+    --btn-ink: #FFFFFF;
   }
 
   @media (prefers-color-scheme: dark) {
@@ -43,6 +46,9 @@
       --header: var(--champlain-blue);
       --focus: var(--sky-50);
       --focus-inner: var(--navy);
+      --btn: var(--sky-50);
+      --btn-hover: var(--sky-25);
+      --btn-ink: var(--navy);
     }
   }
 
@@ -96,7 +102,7 @@
     line-height: 1.3;
   }
 
-  /* One color segment per dashboard; the matching segment widens on hover or focus */
+  /* One color segment per row; the matching segment widens on hover or focus */
   .stripe { display: flex; height: 10px; }
   .stripe span { flex: 1 1 0; background: var(--accent); transition: flex-grow 0.35s ease; }
   .stripe span.is-active { flex-grow: 4; }
@@ -200,6 +206,138 @@
   .row.is-pending { border-style: dashed; }
   .row.is-pending .tile { background: transparent; color: var(--accent); box-shadow: inset 0 0 0 2px var(--accent); }
 
+  /* Event tools */
+  .section-title {
+    margin: clamp(36px, 5vw, 52px) 0 14px;
+    font-size: 1.0625rem;
+    font-weight: 650;
+    line-height: 1.3;
+    color: var(--text-soft);
+  }
+
+  .qr-thumb {
+    display: block;
+    width: 56px;
+    height: 56px;
+    border-radius: 12px;
+    background: #FFFFFF;
+    box-shadow: 0 0 0 2px var(--accent);
+    cursor: zoom-in;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 15px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--text);
+    font: inherit;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.25;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+  }
+
+  .btn svg { width: 16px; height: 16px; flex: none; }
+
+  .btn:hover { border-color: var(--accent); }
+
+  .btn.primary {
+    background: var(--btn);
+    border-color: var(--btn);
+    color: var(--btn-ink);
+  }
+
+  .btn.primary:hover { background: var(--btn-hover); border-color: var(--btn-hover); }
+
+  .btn:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  /* Full screen QR view */
+  html:has(.qr-screen[open]) { overflow: hidden; }
+
+  .qr-screen {
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: clamp(20px, 4vw, 48px);
+    border: 0;
+    background: var(--navy);
+    color: #FFFFFF;
+    font-family: inherit;
+    cursor: zoom-out;
+  }
+
+  .qr-screen[open] {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(18px, 4vh, 36px);
+  }
+
+  .qr-screen::backdrop { background: var(--navy); }
+
+  .qr-screen h2 {
+    margin: 0;
+    max-width: 24ch;
+    font-size: clamp(1.5rem, 4.5vh, 2.75rem);
+    font-weight: 700;
+    line-height: 1.15;
+    text-align: center;
+    text-wrap: balance;
+  }
+
+  .qr-screen img {
+    display: block;
+    width: min(72vh, 88vw);
+    width: min(72dvh, 88vw);
+    height: auto;
+    aspect-ratio: 1;
+    border-radius: clamp(12px, 2vh, 24px);
+    background: #FFFFFF;
+  }
+
+  .qr-close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border: 1px solid rgba(190, 233, 247, 0.35);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--sky-25);
+    font: inherit;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .qr-close svg { width: 16px; height: 16px; }
+  .qr-close:hover { color: #FFFFFF; border-color: var(--sky-25); }
+  .qr-close:focus-visible { outline: 3px solid var(--sky-50); outline-offset: 2px; }
+
   /* Footer */
   footer { border-top: 1px solid var(--line); }
 
@@ -219,8 +357,12 @@
   footer a:hover { color: var(--text); }
   footer a:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 2px; }
 
+  @media (max-width: 960px) {
+    .row.tool .actions { grid-column: 1 / -1; justify-content: flex-start; }
+  }
+
   @media (max-width: 520px) {
-    .tile { width: 46px; height: 46px; border-radius: 10px; }
+    .tile, .qr-thumb { width: 46px; height: 46px; border-radius: 10px; }
     .tile svg { width: 24px; height: 24px; }
     .name { font-size: 1.0625rem; }
   }
@@ -243,6 +385,8 @@
   <div class="wrap">
     <h2 class="visually-hidden">Dashboards</h2>
     <ul class="list" id="list"></ul>
+    <h2 class="section-title" id="tools-title">Event tools</h2>
+    <ul class="list" id="tools" aria-labelledby="tools-title"></ul>
     <noscript><p>This page needs JavaScript turned on to show the list of dashboards.</p></noscript>
   </div>
 </main>
@@ -253,6 +397,17 @@
     <p>Questions? <a href="mailto:insight@champlain.edu">insight@champlain.edu</a></p>
   </div>
 </footer>
+
+<dialog class="qr-screen" id="qr-screen" aria-labelledby="qr-screen-title">
+  <button class="qr-close" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    Close
+  </button>
+  <h2 id="qr-screen-title"></h2>
+  <img id="qr-screen-img" alt="">
+</dialog>
+
+<p class="visually-hidden" id="status" role="status" aria-live="polite"></p>
 
 <script>
   // ==========================================================================
@@ -323,6 +478,29 @@
     }
   ];
 
+  // ==========================================================================
+  // EVENT TOOLS
+  // QR codes and other things people use at events. Upload the image file to
+  // the repo next to this page, then add a block here.
+  //
+  //   name         Shown as the title of the row
+  //   description  One line about what it's for
+  //   image        The image file name, exactly as uploaded (case matters)
+  //   screenTitle  Shown above the code in full screen, for the audience
+  //   link         Optional. Where the code goes; adds a "Copy link" button
+  //   color        Same color names as the dashboards
+  // ==========================================================================
+  const EVENT_TOOLS = [
+    {
+      name: "InSight Attendance QR Code",
+      description: "Students scan this to log their InSight attendance at your event.",
+      image: "InSight_QR.png",
+      screenTitle: "Scan to log your InSight attendance",
+      link: "https://forms.gle/GAEkYxjAmugixMwQ7",
+      color: "blue"
+    }
+  ];
+
   // Brand colors, each paired with an icon color that passes contrast on it
   const COLORS = {
     green:  { hex: "#74AA50", ink: "#002A3A" },
@@ -354,6 +532,10 @@
     champlain: { icon: LOCK,   label: "Champlain Google sign-in required" }
   };
   const CHEVRON = '<path d="M9 6l6 6-6 6"/>';
+  const EXPAND = '<path d="M4 9V4h5"/><path d="M20 9V4h-5"/><path d="M4 15v5h5"/><path d="M20 15v5h-5"/>';
+  const DOWNLOAD = '<path d="M12 4v11"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M5 20h14"/>';
+  const LINK = '<path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/>';
+  const CHECK = '<path d="M5 12.5l4.5 4.5L19 7"/>';
 
   function svg(paths, cls) {
     return '<svg' + (cls ? ' class="' + cls + '"' : '') + ' viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + paths + '</svg>';
@@ -366,7 +548,23 @@
   }
 
   const list = document.getElementById("list");
+  const toolList = document.getElementById("tools");
   const stripe = document.getElementById("stripe");
+  const statusMessage = document.getElementById("status");
+
+  // Adds a ribbon segment for a row and widens it while the row is hovered or focused
+  function addSegment(li, hex) {
+    const segment = document.createElement("span");
+    segment.style.setProperty("--accent", hex);
+    stripe.appendChild(segment);
+
+    function on() { segment.classList.add("is-active"); }
+    function off() { segment.classList.remove("is-active"); }
+    li.addEventListener("mouseenter", on);
+    li.addEventListener("mouseleave", off);
+    li.addEventListener("focusin", on);
+    li.addEventListener("focusout", off);
+  }
 
   DASHBOARDS.forEach(function (d) {
     const color = COLORS[d.color] || COLORS.blue;
@@ -410,17 +608,95 @@
 
     li.appendChild(row);
     list.appendChild(li);
+    addSegment(li, color.hex);
+  });
 
-    const segment = document.createElement("span");
-    segment.style.setProperty("--accent", color.hex);
-    stripe.appendChild(segment);
+  // ---------- Full screen QR view ----------
+  const qrScreen = document.getElementById("qr-screen");
+  const screenTitle = document.getElementById("qr-screen-title");
+  const screenImg = document.getElementById("qr-screen-img");
 
-    function on() { segment.classList.add("is-active"); }
-    function off() { segment.classList.remove("is-active"); }
-    li.addEventListener("mouseenter", on);
-    li.addEventListener("mouseleave", off);
-    li.addEventListener("focusin", on);
-    li.addEventListener("focusout", off);
+  function showFullScreen(tool) {
+    screenTitle.textContent = tool.screenTitle || tool.name;
+    screenImg.src = tool.image;
+    screenImg.alt = "QR code: " + (tool.screenTitle || tool.name);
+
+    // Hide the browser's own toolbars where the browser allows it (not on iPhone)
+    const root = document.documentElement;
+    const goFull = root.requestFullscreen ? root.requestFullscreen().catch(function () {}) : Promise.resolve();
+    goFull.then(function () {
+      if (!qrScreen.open) qrScreen.showModal();
+    });
+  }
+
+  // A click anywhere, Esc, or the Close button closes the view
+  qrScreen.addEventListener("click", function () { qrScreen.close(); });
+
+  qrScreen.addEventListener("close", function () {
+    if (document.fullscreenElement) document.exitFullscreen().catch(function () {});
+  });
+
+  // Esc in browser full screen exits full screen first; close the view with it
+  document.addEventListener("fullscreenchange", function () {
+    if (!document.fullscreenElement && qrScreen.open) qrScreen.close();
+  });
+
+  function copyLink(tool, button) {
+    const label = button.querySelector("span");
+    function done() {
+      button.querySelector("svg").outerHTML = svg(CHECK);
+      label.textContent = "Link copied";
+      statusMessage.textContent = "Link copied";
+      setTimeout(function () {
+        button.querySelector("svg").outerHTML = svg(LINK);
+        label.textContent = "Copy link";
+        statusMessage.textContent = "";
+      }, 2000);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(tool.link).then(done, function () {
+        window.prompt("Copy this link:", tool.link);
+      });
+    } else {
+      window.prompt("Copy this link:", tool.link);
+    }
+  }
+
+  // ---------- Event tools ----------
+  if (!EVENT_TOOLS.length) {
+    document.getElementById("tools-title").hidden = true;
+    toolList.hidden = true;
+  }
+
+  EVENT_TOOLS.forEach(function (t) {
+    const color = COLORS[t.color] || COLORS.blue;
+
+    const inner =
+      '<img class="qr-thumb" src="' + escapeHTML(t.image) + '" alt="" width="56" height="56">' +
+      '<span class="text">' +
+        '<h3 class="name">' + escapeHTML(t.name) + '</h3>' +
+        '<p class="desc">' + escapeHTML(t.description) + '</p>' +
+      '</span>' +
+      '<span class="actions">' +
+        '<button class="btn primary" type="button" data-action="show">' + svg(EXPAND) + 'Show full screen</button>' +
+        '<a class="btn" href="' + escapeHTML(t.image) + '" download>' + svg(DOWNLOAD) + 'Download</a>' +
+        (t.link ? '<button class="btn" type="button" data-action="copy">' + svg(LINK) + '<span>Copy link</span></button>' : '') +
+      '</span>';
+
+    const li = document.createElement("li");
+    const row = document.createElement("div");
+    row.className = "row tool";
+    row.style.setProperty("--accent", color.hex);
+    row.innerHTML = inner;
+
+    row.querySelector(".qr-thumb").addEventListener("click", function () { showFullScreen(t); });
+    row.querySelector('[data-action="show"]').addEventListener("click", function () { showFullScreen(t); });
+    const copyButton = row.querySelector('[data-action="copy"]');
+    if (copyButton) copyButton.addEventListener("click", function () { copyLink(t, copyButton); });
+
+    li.appendChild(row);
+    toolList.appendChild(li);
+    addSegment(li, color.hex);
   });
 </script>
 </body>
